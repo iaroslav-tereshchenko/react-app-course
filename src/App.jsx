@@ -2,7 +2,10 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
+import { Button } from './components/Button'
 import './App.css'
+import { Counter } from './Counter'
+import { List } from './List'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -28,6 +31,11 @@ function App() {
         >
           Count is {count}
         </button>
+        <Button onClick={() => setCount((count) => count + 1)}>
+          Count is {count}
+        </Button>
+        <Counter></Counter>
+        <List></List>
       </section>
 
       <div className="ticks"></div>

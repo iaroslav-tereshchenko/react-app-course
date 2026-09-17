@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
+import prettier from "eslint-plugin-prettier";
 
 export default [
     {
@@ -24,12 +25,21 @@ export default [
         plugins: {
             "react-hooks": reactHooks,
             "react-refresh": reactRefresh,
+            prettier,
         },
 
         rules: {
             ...js.configs.recommended.rules,
             ...reactHooks.configs.flat.recommended.rules,
             "react-refresh/only-export-components": "warn",
+            "prettier/prettier": [
+                "error",
+                {
+                    singleQuote: false,
+                    printWidth: 130,
+                    tabWidth: 4,
+                },
+            ],
         },
     },
 ];
