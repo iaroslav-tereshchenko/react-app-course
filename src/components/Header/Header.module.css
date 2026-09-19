@@ -1,0 +1,27 @@
+.header {
+    height: 70px;
+    width: 100%;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--main-bg-color);
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, .2);
+
+    p {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        text-transform: capitalize;
+        cursor: pointer;
+        user-select: none;
+    }
+}
+
+.headerButtons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}

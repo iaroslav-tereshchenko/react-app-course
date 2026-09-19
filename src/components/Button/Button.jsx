@@ -1,12 +1,9 @@
 import cls from "./Button.module.css";
 
-export const Button = (props) => {
-    console.log(props);
-    const isPrimary = true;
-
+export const Button = ({ onClick, isActive, isDisabled, children }) => {
     return (
-        <button className={isPrimary ? cls.primary : cls.special} onClick={props.onClick}>
-            {props.children}
+        <button className={`${cls.button} ${isActive ? cls.active : ""}`} onClick={onClick} disabled={isDisabled}>
+            {children}
         </button>
     );
 };
