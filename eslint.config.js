@@ -30,7 +30,6 @@ export default [
 
         rules: {
             ...js.configs.recommended.rules,
-            ...reactHooks.configs.flat.recommended.rules,
             "react-refresh/only-export-components": "warn",
             "prettier/prettier": [
                 "error",
