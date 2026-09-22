@@ -1,23 +1,26 @@
 import { useEffect, useState } from "react";
-import { API_URL } from "../../constants";
-import { QuestionCardList } from "../../components/QuestionCardList/QuestionCardList";
+import { QuestionCardList } from "../../components/QuestionCardList/";
+import { Loader } from "../../components/Loader/";
+import { useFetch } from "../../hooks/useFetch";
 
 export const HomePage = () => {
     const [questions, setQuestions] = useState([]);
 
-    const getQuestions = async () => {
-        try {
-            const response = await fetch(`${API_URL}/react`);
-            const questions = await response.json();
-            setQuestions(questions);
-        } catch (error) {
-            console.error(error);
-        }
-    };
+    const [getQuestions, isLoading, error] = useFetch();
 
     useEffect(() => {
-        getQuestions();
+        getQuestions("react")
+            .then((result) => {
+                setQuestions(result);
+            })
+            .catch(() => {});
     }, []);
 
-    return <QuestionCardList questions={questions} />;
+    return (
+        <>
+            {isLoading && <Loader />}
+            {error && <p>{error}</p>}
+            <QuestionCardList questions={questions} />
+        </>
+    );
 };
