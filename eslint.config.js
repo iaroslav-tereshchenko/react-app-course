@@ -30,7 +30,9 @@ export default [
 
         rules: {
             ...js.configs.recommended.rules,
-            "react-refresh/only-export-components": "warn",
+            ...reactHooks.configs.flat.recommended.rules,
+            // "react-hooks/exhaustive-deps": "off",
+            "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
             "prettier/prettier": [
                 "error",
                 {
