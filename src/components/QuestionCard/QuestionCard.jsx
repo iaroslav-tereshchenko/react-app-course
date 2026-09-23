@@ -1,14 +1,18 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "../Button";
 import cls from "./QuestionCard.module.css";
+import { Badge } from "../Badge";
 
 export const QuestionCard = ({ card }) => {
+    const levelVariant = card.level === 1 ? "success" : card.level === 2 ? "warning" : "alert";
+    const completedVariant = card.completed ? "success" : "alert";
+
     const navigate = useNavigate();
     return (
         <div className={cls.card}>
             <div className={cls.cardLabels}>
-                <div>Level {card.level}</div>
-                <div>{card.completed ? "Completed" : "Not completed"}</div>
+                <Badge variant={levelVariant}>Level {card.level}</Badge>
+                <Badge variant={completedVariant}>{card.completed ? "Completed" : "Not completed"}</Badge>
             </div>
 
             <h5 className={cls.cardTitle}>{card.question}</h5>
