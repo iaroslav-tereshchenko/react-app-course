@@ -19,6 +19,9 @@ export const QuestionPage = () => {
 
     const [fetchCard, isCardFetching] = useFetch(async () => {
         const response = await fetch(`${API_URL}/react/${id}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
         const result = await response.json();
         setCard(result);
     });
@@ -64,7 +67,7 @@ export const QuestionPage = () => {
 
                     <ul className={cls.cardLinks}>
                         Resources:
-                        {card.resources?.map((link, index) => {
+                        {card.resources.map((link, index) => {
                             return (
                                 <li key={index}>
                                     <a href={link.trim()} target="_blank" rel="noreferrer">

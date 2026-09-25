@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { delay } from "../helpers/delay";
+import { toast } from "react-toastify";
 
 export const useFetch = (callback) => {
     const [isLoading, setIsLoading] = useState(false);
@@ -13,6 +14,7 @@ export const useFetch = (callback) => {
             return await callback(arg);
         } catch (err) {
             setError(err.message);
+            toast.error(err.message);
         } finally {
             setIsLoading(false);
         }
