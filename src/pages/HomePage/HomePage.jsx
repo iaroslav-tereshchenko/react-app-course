@@ -5,6 +5,7 @@ import { Loader } from "../../components/Loader/";
 import { useFetch } from "../../hooks/useFetch";
 import { SearchInput } from "../../components/SearchInput/";
 import { Button } from "../../components/Button";
+import { API_URL } from "../../constants";
 const DEFAULT_PER_PAGE = 10;
 
 export const HomePage = () => {
@@ -12,21 +13,23 @@ export const HomePage = () => {
     const [questions, setQuestions] = useState(null);
     const [searchValue, setSearchValue] = useState("");
     const [sortSelectValue, setSortSelectValue] = useState("");
-    const [countSelectValue, setCountSelectValue] = useState("");
+    const [countSelectValue, setCountSelectValue] = useState(String(DEFAULT_PER_PAGE));
 
     const controlsContainerRef = useRef();
 
-    const [getQuestions, isLoading, error] = useFetch();
+    const [getQuestions, isLoading, error] = useFetch(async (path) => {
+        const response = await fetch(`${API_URL}/${path}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+        const result = await response.json();
+        setQuestions(result);
+    });
 
     const getActivePageNumber = () => (questions.next ? questions.next - 1 : questions.pages);
 
     useEffect(() => {
-        getQuestions(`react${searchParams}`)
-            .then((result) => {
-                console.log(result);
-                setQuestions(result);
-            })
-            .catch(() => {});
+        getQuestions(`react${searchParams}`);
     }, [searchParams]);
 
     const filteredQuestions = useMemo(() => {
@@ -65,8 +68,8 @@ export const HomePage = () => {
     const paginationHandler = (e) => {
         if (e.target.tagName === "BUTTON") {
             setSearchParams(`?_page=${e.target.textContent}&_per_page=${countSelectValue}&${sortSelectValue}`);
+            controlsContainerRef.current.scrollIntoView({ behavior: "smooth" });
         }
-        controlsContainerRef.current.scrollIntoView({ behavior: "smooth" });
     };
 
     return (
@@ -84,7 +87,9 @@ export const HomePage = () => {
                 </select>
 
                 <select value={countSelectValue} onChange={onCountSelectChangeHandler} className={cls.select}>
-                    <option disabled>count</option>
+                    <option value="" disabled>
+                        count
+                    </option>
                     <hr />
                     <option value="10">10</option>
                     <option value="20">20</option>

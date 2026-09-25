@@ -1,0 +1,87 @@
+.container {
+    height: max-content;
+    width: 100%;
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px 5px rgba(0, 0, 0, .1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 25px;
+
+    button {
+        width: 100%;
+        text-transform: capitalize;
+    }
+}
+
+.cardLabels {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap-reverse;
+    gap: 10px;
+}
+
+.cardEditDate {
+    font-style: italic;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.cardTitle {
+    font-size: 24px;
+    line-height: 28px;
+}
+
+.cardDescription {
+    line-height: 24px;
+    font-size: 18px;
+}
+
+.cardAnswerWrapper {
+    margin-top: auto;
+    opacity: .65;
+}
+
+.cardAnswer {
+    font-size: 14px;
+    font-style: italic;
+    text-align: justify;
+}
+
+.cardLinks {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 5px;
+
+    li {
+        margin-left: 15px;
+    }
+}
+
+.cardCheckbox {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+
+    span {
+        font-size: 14px;
+        padding-bottom: 2px;
+    }
+}
+
+.checkbox {
+    accent-color: #16C47F;
+    width: 18px;
+    height: 18px;
+}
