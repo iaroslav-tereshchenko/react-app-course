@@ -51,7 +51,13 @@ export const AddQuestionPage = () => {
             <h1 className={cls.formTitle}>add new question</h1>
 
             <div className={cls.formContainer}>
-                <QuestionForm action={formAction} state={form} isPending={isPending} submitButtonTitle="add question" />
+                <QuestionForm
+                    action={formAction}
+                    state={form}
+                    isPending={isPending}
+                    submitButtonTitle="add question"
+                    showClearFormCheckbox={true}
+                />
             </div>
         </>
     );

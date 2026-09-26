@@ -1,9 +1,11 @@
 import { Button } from "../Button";
 import cls from "./QuestionForm.module.css";
 
-export const QuestionForm = ({ action, state, isPending, submitButtonTitle }) => {
+export const QuestionForm = ({ action, state, isPending, submitButtonTitle, showClearFormCheckbox = false }) => {
     return (
         <form action={action} className={cls.form}>
+            <input type="checkbox" name="completed" defaultChecked={state.completed} hidden />
+
             <div className={cls.formControl}>
                 <label htmlFor="questionId">question:</label>
                 <textarea
@@ -65,16 +67,18 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle }) =>
                 </select>
             </div>
 
-            <label htmlFor="checkboxId" className={cls.shouldClearFormControl}>
-                <input
-                    className={cls.checkbox}
-                    type="checkbox"
-                    name="shouldClearForm"
-                    id="checkboxId"
-                    defaultChecked={state.shouldClearForm}
-                />
-                <span>clear form after submitting?</span>
-            </label>
+            {showClearFormCheckbox && (
+                <label htmlFor="checkboxId" className={cls.shouldClearFormControl}>
+                    <input
+                        className={cls.checkbox}
+                        type="checkbox"
+                        name="shouldClearForm"
+                        id="checkboxId"
+                        defaultChecked={state.shouldClearForm}
+                    />
+                    <span>clear form after submitting?</span>
+                </label>
+            )}
 
             <Button isDisabled={isPending}>{submitButtonTitle}</Button>
         </form>

@@ -2,7 +2,7 @@
   "react": [
     {
       "id": "1",
-      "question": "Что такое React?",
+      "question": "Что такое React?⬅️",
       "answer": "React — это библиотека для создания пользовательских интерфейсов.",
       "description": "React — это JavaScript-библиотека, разработанная Facebook, которая используется для построения UI с компонентным подходом. React позволяет вам создавать пользовательские интерфейсы из отдельных частей, называемых компонентами.",
       "resources": [
@@ -10,20 +10,20 @@
         "https://react.dev/reference/react"
       ],
       "level": 1,
-      "completed": true,
-      "editDate": "03.02.2025, 19:49"
+      "completed": false,
+      "editDate": "26.09.2026, 23:32"
     },
     {
       "id": "2",
-      "question": "Что такое JSX?",
+      "question": "Что такое JSX?❤️",
       "answer": "JSX — это синтаксическое расширение JavaScript для React.",
       "description": "JSX позволяет писать HTML-подобный код в JavaScript, который затем транспилируется в вызовы `React.createElement`. Он облегчает создание и визуальное представление структуры компонентов.",
       "resources": [
         "https://react.dev/learn/writing-markup-with-jsx"
       ],
       "level": 2,
-      "completed": false,
-      "editDate": "03.02.2025, 20:25"
+      "completed": true,
+      "editDate": "27.09.2026, 00:02"
     },
     {
       "id": "3",
@@ -39,7 +39,7 @@
     },
     {
       "id": "4",
-      "question": "Как создать компонент в React?🍩",
+      "question": "Как создать компонент в React?",
       "answer": "Компонент можно создать как функцию или класс.",
       "description": "Функциональные компоненты — это функции, принимающие `props` и возвращающие JSX. Классовые компоненты — это классы, наследуемые от `React.Component`, с методом `render`.",
       "resources": [
@@ -47,7 +47,7 @@
       ],
       "level": 1,
       "completed": false,
-      "editDate": "21.02.2025, 20:26"
+      "editDate": "26.09.2026, 23:39"
     },
     {
       "id": "5",
@@ -62,14 +62,15 @@
     },
     {
       "id": "6",
-      "question": "Что такое состояние (state) в React?",
+      "question": "Что такое состояние (state) в React?❤️",
       "answer": "State — это внутренние данные компонента, которые могут изменяться.",
       "description": "Состояние управляется внутри компонента и изменяется через `setState` в классовых компонентах или `useState` в функциональных. Изменение состояния инициирует повторный рендер компонента.",
       "resources": [
         "https://react.dev/learn/state-a-components-memory"
       ],
       "level": 2,
-      "completed": true
+      "completed": true,
+      "editDate": "26.09.2026, 23:42"
     },
     {
       "id": "7",
