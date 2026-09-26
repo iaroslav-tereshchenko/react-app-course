@@ -130,3 +130,5 @@ export const AddQuestionPage = () => {
         </>
     );
 };
+
+export default AddQuestionPage;
