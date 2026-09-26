@@ -13,7 +13,7 @@ const createCardAction = async (_prevValue, formData) => {
         const resources = formData.get("resources").trim();
         const shouldClearForm = formData.get("shouldClearForm");
 
-        const response = await fetch(`${API_URL}/react`, {
+        const response = await fetch(`${API_URL}/react111`, {
             method: "POST",
             body: JSON.stringify({
                 question: newQuestion.question,
@@ -26,12 +26,17 @@ const createCardAction = async (_prevValue, formData) => {
             }),
         });
 
+        if (!response.ok) {
+            throw new Error(response.statusText);
+        }
+
         const data = await response.json();
         toast.success("New question is added successfully");
 
         return shouldClearForm ? {} : data;
     } catch (err) {
         toast.error(err.message);
+        return {};
     }
 };
 
