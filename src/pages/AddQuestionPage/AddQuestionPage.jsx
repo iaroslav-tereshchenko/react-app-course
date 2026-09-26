@@ -1,5 +1,6 @@
 import { useActionState } from "react";
 import { Button } from "../../components/Button";
+import { Loader } from "../../components/Loader";
 import cls from "./AddQuestionPage.module.css";
 import { toast } from "react-toastify";
 import { delay } from "../../helpers/delay";
@@ -13,7 +14,7 @@ const createCardAction = async (_prevValue, formData) => {
         const resources = formData.get("resources").trim();
         const shouldClearForm = formData.get("shouldClearForm");
 
-        const response = await fetch(`${API_URL}/react111`, {
+        const response = await fetch(`${API_URL}/react`, {
             method: "POST",
             body: JSON.stringify({
                 question: newQuestion.question,
@@ -45,6 +46,8 @@ export const AddQuestionPage = () => {
 
     return (
         <>
+            {isPending && <Loader />}
+
             <h1 className={cls.formTitle}>add new question</h1>
 
             <div className={cls.formContainer}>
@@ -94,13 +97,12 @@ export const AddQuestionPage = () => {
                             rows={2}
                             cols={30}
                             placeholder="please enter resources separated by comma"
-                            required
                         ></textarea>
                     </div>
 
                     <div className={cls.formControl}>
                         <label htmlFor="levelId">level:</label>
-                        <select name="level" id="levelId" defaultValue={form.level ?? ""} key={form.level ?? ""}>
+                        <select name="level" id="levelId" defaultValue={form.level ?? ""} key={form.level ?? ""} required>
                             <option value="" disabled>
                                 choose difficulty
                             </option>
