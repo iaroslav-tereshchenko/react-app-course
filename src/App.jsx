@@ -9,6 +9,7 @@ import { EditQuestionPageLazy } from "./pages/EditQuestionPage";
 import { AuthProvider } from "./auth/AuthProvider";
 import { useAuth } from "./hooks/useAuth";
 import { ForbiddenPage } from "./pages/ForbiddenPage";
+import { ThemeProvider } from "./theme";
 
 const ProtectedRoutes = () => {
     const location = useLocation();
@@ -19,24 +20,26 @@ const ProtectedRoutes = () => {
 
 function App() {
     return (
-        <AuthProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route element={<MainLayout />}>
-                        <Route path="/" element={<HomePage />}></Route>
-                        <Route path="/forbidden" element={<ForbiddenPage />}></Route>
-                        <Route path="/question/:id" element={<QuestionPage />}></Route>
+        <ThemeProvider>
+            <AuthProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route element={<MainLayout />}>
+                            <Route path="/" element={<HomePage />}></Route>
+                            <Route path="/forbidden" element={<ForbiddenPage />}></Route>
+                            <Route path="/question/:id" element={<QuestionPage />}></Route>
 
-                        <Route element={<ProtectedRoutes />}>
-                            <Route path="/addquestion" element={<AddQuestionPageLazy />}></Route>
-                            <Route path="/editquestion/:id" element={<EditQuestionPageLazy />}></Route>
+                            <Route element={<ProtectedRoutes />}>
+                                <Route path="/addquestion" element={<AddQuestionPageLazy />}></Route>
+                                <Route path="/editquestion/:id" element={<EditQuestionPageLazy />}></Route>
+                            </Route>
+
+                            <Route path="*" element={<NotFoundPage />}></Route>
                         </Route>
-
-                        <Route path="*" element={<NotFoundPage />}></Route>
-                    </Route>
-                </Routes>
-            </BrowserRouter>
-        </AuthProvider>
+                    </Routes>
+                </BrowserRouter>
+            </AuthProvider>
+        </ThemeProvider>
     );
 }
 

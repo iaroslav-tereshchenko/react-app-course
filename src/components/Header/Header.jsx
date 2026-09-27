@@ -4,6 +4,7 @@ import cls from "./Header.module.css";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { LOGIN_STORAGE } from "../../constants";
+import { ThemeToggler } from "../../features/ThemeToggler";
 
 export const Header = () => {
     const navigate = useNavigate();
@@ -22,6 +23,8 @@ export const Header = () => {
             </p>
 
             <div className={cls.headerButtons}>
+                <ThemeToggler />
+
                 {isAuth && <Button onClick={() => navigate("/addquestion")}>add</Button>}
                 <Button onClick={authHandler} isActive={!isAuth}>
                     {isAuth ? "Logout" : "Login"}
