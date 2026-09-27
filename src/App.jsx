@@ -5,7 +5,7 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { QuestionPage } from "./pages/QuestionPage";
 import { AddQuestionPageLazy } from "./pages/AddQuestionPage";
-import { EditQuestionPage } from "./pages/EditQuestionPage";
+import { EditQuestionPageLazy } from "./pages/EditQuestionPage";
 import { AuthProvider } from "./auth/AuthProvider";
 import { useAuth } from "./hooks/useAuth";
 import { ForbiddenPage } from "./pages/ForbiddenPage";
@@ -29,7 +29,7 @@ function App() {
 
                         <Route element={<ProtectedRoutes />}>
                             <Route path="/addquestion" element={<AddQuestionPageLazy />}></Route>
-                            <Route path="/editquestion/:id" element={<EditQuestionPage />}></Route>
+                            <Route path="/editquestion/:id" element={<EditQuestionPageLazy />}></Route>
                         </Route>
 
                         <Route path="*" element={<NotFoundPage />}></Route>
