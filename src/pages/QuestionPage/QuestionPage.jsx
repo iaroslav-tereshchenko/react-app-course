@@ -6,11 +6,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
 import { API_URL } from "../../constants";
 import { Loader, SmallLoader } from "../../components/Loader";
+import { useAuth } from "../../hooks/useAuth";
 
 export const QuestionPage = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const checkboxId = useId();
+    const { isAuth } = useAuth();
 
     const [card, setCard] = useState(null);
 
@@ -91,9 +93,11 @@ export const QuestionPage = () => {
                         {isCardUpdating && <SmallLoader />}
                     </label>
 
-                    <Button isDisabled={isCardUpdating} onClick={() => navigate(`/editquestion/${card.id}`)}>
-                        edit question
-                    </Button>
+                    {isAuth && (
+                        <Button isDisabled={isCardUpdating} onClick={() => navigate(`/editquestion/${card.id}`)}>
+                            edit question
+                        </Button>
+                    )}
                     <Button isDisabled={isCardUpdating} onClick={() => navigate("/")}>
                         back
                     </Button>
