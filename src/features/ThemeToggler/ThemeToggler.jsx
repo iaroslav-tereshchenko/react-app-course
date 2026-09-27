@@ -6,7 +6,9 @@ export const ThemeToggler = () => {
     const { theme, setTheme } = useTheme();
 
     const onThemeChangeHandler = (e) => {
-        const newTheme = e.target.checked ? "dark" : "light";
+        const isChecked = e.target.checked;
+        const newTheme = isChecked ? "dark" : "light";
+
         setTheme(newTheme);
         localStorage.setItem(THEME_STORAGE, newTheme);
     };
