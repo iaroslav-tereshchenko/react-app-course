@@ -1,13 +1,15 @@
+import type { ChangeEvent } from "react";
 import { THEME_STORAGE } from "../../constants";
 import { useTheme } from "../../hooks/useTheme";
+import { THEME_ENUM } from "../../types/global.types";
 import cls from "./ThemeToggler.module.css";
 
 export const ThemeToggler = () => {
     const { theme, setTheme } = useTheme();
 
-    const onThemeChangeHandler = (e) => {
+    const onThemeChangeHandler = (e: ChangeEvent<HTMLInputElement>): void => {
         const isChecked = e.target.checked;
-        const newTheme = isChecked ? "dark" : "light";
+        const newTheme = isChecked ? THEME_ENUM.DARK : THEME_ENUM.LIGHT;
 
         setTheme(newTheme);
         localStorage.setItem(THEME_STORAGE, newTheme);
@@ -15,7 +17,7 @@ export const ThemeToggler = () => {
 
     return (
         <label className={cls.switch}>
-            <input type="checkbox" onChange={onThemeChangeHandler} checked={theme === "dark"} />
+            <input type="checkbox" onChange={onThemeChangeHandler} checked={theme === THEME_ENUM.DARK} />
             <span className={cls.slider}></span>
         </label>
     );
