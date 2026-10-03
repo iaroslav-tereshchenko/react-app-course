@@ -28,6 +28,7 @@ export default defineConfig([
             "no-console": "warn",
             "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
             "@typescript-eslint/no-unused-expressions": ["error", { allowShortCircuit: true, allowTernary: true }],
+            "@typescript-eslint/no-explicit-any": "warn",
         },
     },
     prettierRecommended,
