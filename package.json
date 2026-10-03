@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "server": "json-server --watch db.json -p 8801",
     "server:help": "json-server --help",
-    "start:app": "npm run dev & npm run server"
+    "start:app": "npm run dev & npm run server",
+    "types:check": "tsc --noEmit -p tsconfig.app.json",
+    "prepare": "husky"
   },
   "dependencies": {
     "react": "^19.3.0",
@@ -29,6 +31,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.12.0",
+    "husky": "^9.1.7",
     "json-server": "^1.0.0-beta.15",
     "prettier": "^3.9.9",
     "typescript": "~6.0.3",
