@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import cls from "./MainLayout.module.css";
 import { Header } from "../Header";
 import { ToastContainer } from "react-toastify";
@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Loader } from "../Loader";
 
 export const MainLayout = () => {
-    const currentYear = new Date().getFullYear();
+    const currentYear: number = new Date().getFullYear();
 
     return (
         <>

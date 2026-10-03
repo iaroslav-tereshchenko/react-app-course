@@ -19,5 +19,9 @@ export interface IQuestionCard {
     resources: string[];
     level: number;
     completed: boolean;
-    editDate: string;
+    editDate?: string;
+}
+
+export interface IQuestionCardState extends IQuestionCard {
+    shouldClearForm: boolean;
 }

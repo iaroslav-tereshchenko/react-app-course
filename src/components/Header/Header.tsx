@@ -10,8 +10,8 @@ export const Header = () => {
     const navigate = useNavigate();
     const { isAuth, setIsAuth } = useAuth();
 
-    const authHandler = () => {
-        localStorage.setItem(LOGIN_STORAGE, !isAuth);
+    const authHandler = (): void => {
+        localStorage.setItem(LOGIN_STORAGE, `${!isAuth}`);
         setIsAuth(!isAuth);
     };
 

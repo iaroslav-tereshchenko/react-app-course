@@ -2,10 +2,17 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "../Button";
 import cls from "./QuestionCard.module.css";
 import { Badge } from "../Badge";
+import type { IQuestionCard } from "../../types/global.types";
+import type { FC } from "react";
+import { BADGE_ENUM } from "../../types/global.enums";
 
-export const QuestionCard = ({ card }) => {
-    const levelVariant = card.level === 1 ? "success" : card.level === 2 ? "warning" : "alert";
-    const completedVariant = card.completed ? "success" : "alert";
+export interface IQuestionCardProps {
+    card: IQuestionCard;
+}
+
+export const QuestionCard: FC<IQuestionCardProps> = ({ card }) => {
+    const levelVariant = card.level === 1 ? BADGE_ENUM.SUCCESS : card.level === 2 ? BADGE_ENUM.WARNING : BADGE_ENUM.ALERT;
+    const completedVariant = card.completed ? BADGE_ENUM.SUCCESS : BADGE_ENUM.ALERT;
 
     const navigate = useNavigate();
     return (

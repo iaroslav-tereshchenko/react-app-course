@@ -1,15 +1,31 @@
+import type { FC } from "react";
+import type { IQuestionCardState } from "../../types/global.types";
 import { Button } from "../Button";
 import cls from "./QuestionForm.module.css";
 
-export const QuestionForm = ({ action, state, isPending, submitButtonTitle, showClearFormCheckbox = false }) => {
+interface IQuestionFromProps {
+    cardState: IQuestionCardState;
+    isPending: boolean;
+    submitButtonTitle: string;
+    action: any;
+    showClearFormCheckbox: boolean;
+}
+
+export const QuestionForm: FC<IQuestionFromProps> = ({
+    action,
+    cardState,
+    isPending,
+    submitButtonTitle,
+    showClearFormCheckbox = false,
+}) => {
     return (
         <form action={action} className={cls.form}>
-            <input type="checkbox" name="completed" defaultChecked={state.completed} hidden />
+            <input type="checkbox" name="completed" defaultChecked={cardState.completed} hidden />
 
             <div className={cls.formControl}>
                 <label htmlFor="questionId">question:</label>
                 <textarea
-                    defaultValue={state.question}
+                    defaultValue={cardState.question}
                     id="questionId"
                     name="question"
                     rows={2}
@@ -21,7 +37,7 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle, show
             <div className={cls.formControl}>
                 <label htmlFor="answerId">short answer:</label>
                 <textarea
-                    defaultValue={state.answer}
+                    defaultValue={cardState.answer}
                     id="answerId"
                     name="answer"
                     rows={2}
@@ -33,7 +49,7 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle, show
             <div className={cls.formControl}>
                 <label htmlFor="descriptionId">description:</label>
                 <textarea
-                    defaultValue={state.description}
+                    defaultValue={cardState.description}
                     id="descriptionId"
                     name="description"
                     rows={5}
@@ -45,7 +61,7 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle, show
             <div className={cls.formControl}>
                 <label htmlFor="resourcesId">resources:</label>
                 <textarea
-                    defaultValue={state.resources}
+                    defaultValue={cardState.resources}
                     id="resourcesId"
                     name="resources"
                     rows={2}
@@ -56,7 +72,7 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle, show
 
             <div className={cls.formControl}>
                 <label htmlFor="levelId">level:</label>
-                <select name="level" id="levelId" defaultValue={state.level ?? ""} key={state.level ?? ""} required>
+                <select name="level" id="levelId" defaultValue={cardState.level ?? ""} key={cardState.level ?? ""} required>
                     <option value="" disabled>
                         choose difficulty
                     </option>
@@ -74,7 +90,7 @@ export const QuestionForm = ({ action, state, isPending, submitButtonTitle, show
                         type="checkbox"
                         name="shouldClearForm"
                         id="checkboxId"
-                        defaultChecked={state.shouldClearForm}
+                        defaultChecked={cardState.shouldClearForm}
                     />
                     <span>clear form after submitting?</span>
                 </label>
