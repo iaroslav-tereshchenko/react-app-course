@@ -1,7 +1,7 @@
 import type { ChangeEvent } from "react";
 import { THEME_STORAGE } from "../../constants/global.constants";
 import { useTheme } from "../../hooks/useTheme";
-import { THEME_ENUM } from "../../types/global.types";
+import { THEME_ENUM } from "../../types/global.enums";
 import cls from "./ThemeToggler.module.css";
 
 export const ThemeToggler = () => {
