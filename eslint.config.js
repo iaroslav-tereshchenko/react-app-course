@@ -2,46 +2,33 @@ import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
-import prettier from "eslint-plugin-prettier";
+import tseslint from "typescript-eslint";
+import prettierRecommended from "eslint-plugin-prettier/recommended";
+import { defineConfig, globalIgnores } from "eslint/config";
 
-export default [
-    {
-        ignores: ["dist"],
-    },
+export default defineConfig([
+    globalIgnores(["dist"]),
 
     {
-        files: ["**/*.{js,jsx}"],
+        files: ["**/*.{js,jsx,ts,tsx}"],
+
+        extends: [
+            js.configs.recommended,
+            tseslint.configs.recommended,
+            reactHooks.configs.flat.recommended,
+            reactRefresh.configs.vite,
+        ],
 
         languageOptions: {
             ecmaVersion: "latest",
             globals: globals.browser,
-            parserOptions: {
-                ecmaFeatures: {
-                    jsx: true,
-                },
-            },
-        },
-
-        plugins: {
-            "react-hooks": reactHooks,
-            "react-refresh": reactRefresh,
-            prettier,
         },
 
         rules: {
-            ...js.configs.recommended.rules,
-            ...reactHooks.configs.flat.recommended.rules,
             "no-console": "warn",
-            // "react-hooks/exhaustive-deps": "off",
             "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
-            "prettier/prettier": [
-                "error",
-                {
-                    singleQuote: false,
-                    printWidth: 130,
-                    tabWidth: 4,
-                },
-            ],
+            "@typescript-eslint/no-unused-expressions": ["error", { allowShortCircuit: true, allowTernary: true }],
         },
     },
-];
+    prettierRecommended,
+]);
