@@ -1,4 +1,4 @@
-export const formatDate = (date) => {
+export const formatDate = (date: Date): string => {
     return Intl.DateTimeFormat("ru-RU", {
         year: "numeric",
         month: "numeric",

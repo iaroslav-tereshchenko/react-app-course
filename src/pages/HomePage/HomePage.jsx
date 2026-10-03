@@ -5,7 +5,7 @@ import { Loader } from "../../components/Loader/";
 import { useFetch } from "../../hooks/useFetch";
 import { SearchInput } from "../../components/SearchInput/";
 import { Button } from "../../components/Button";
-import { API_URL } from "../../constants";
+import { API_URL } from "../../constants/global.constants";
 const DEFAULT_PER_PAGE = 10;
 
 export const HomePage = () => {

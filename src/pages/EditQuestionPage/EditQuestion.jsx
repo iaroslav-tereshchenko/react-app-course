@@ -3,7 +3,7 @@ import cls from "./EditQuestionPage.module.css";
 import { Loader } from "../../components/Loader";
 import { QuestionForm } from "../../components/QuestionForm";
 import { delay } from "../../helpers/delay";
-import { API_URL } from "../../constants";
+import { API_URL } from "../../constants/global.constants";
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { formatDate } from "../../helpers/formatDate";

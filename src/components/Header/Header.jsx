@@ -3,7 +3,7 @@ import ReactLogo from "../../assets/react.svg";
 import cls from "./Header.module.css";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import { LOGIN_STORAGE } from "../../constants";
+import { LOGIN_STORAGE } from "../../constants/global.constants";
 import { ThemeToggler } from "../../features/ThemeToggler";
 
 export const Header = () => {

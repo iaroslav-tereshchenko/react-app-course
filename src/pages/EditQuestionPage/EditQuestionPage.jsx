@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useFetch } from "../../hooks/useFetch";
-import { API_URL } from "../../constants";
+import { API_URL } from "../../constants/global.constants";
 import { Loader } from "../../components/Loader";
 import { EditQuestion } from "./EditQuestion";
 

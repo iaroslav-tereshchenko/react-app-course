@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from "react";
 import { createContext, useState } from "react";
-import { LOGIN_STORAGE } from "../../constants";
+import { LOGIN_STORAGE } from "../../constants/global.constants";
 import type { IAuthContext } from "../../types/global.types";
 
 export interface IAuthProviderProps {
