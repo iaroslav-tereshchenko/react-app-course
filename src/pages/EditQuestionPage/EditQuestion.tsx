@@ -5,7 +5,7 @@ import { QuestionForm } from "../../components/QuestionForm";
 import { delay } from "../../helpers/delay";
 import { API_URL } from "../../constants/global.constants";
 import { toast } from "react-toastify";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { formatDate } from "../../helpers/formatDate";
 import { useFetch } from "../../hooks/useFetch";
 import type { IQuestionCard } from "../../types/global.types";
@@ -16,7 +16,6 @@ interface IEditQuestionProps {
 
 export const EditQuestion: FC<IEditQuestionProps> = ({ initialState }) => {
     const navigate = useNavigate();
-    const { id } = useParams();
 
     const editCardAction = async (_prevValue: IQuestionCard, formData: FormData): Promise<IQuestionCard> => {
         try {
@@ -26,7 +25,7 @@ export const EditQuestion: FC<IEditQuestionProps> = ({ initialState }) => {
             const resources = String(formData.get("resources") ?? "").trim();
             const completed = newQuestion.completed === "on";
 
-            const response = await fetch(`${API_URL}/react/${id}`, {
+            const response = await fetch(`${API_URL}/react/${initialState.id}`, {
                 method: "PATCH",
                 body: JSON.stringify({
                     question: newQuestion.question,
@@ -56,12 +55,20 @@ export const EditQuestion: FC<IEditQuestionProps> = ({ initialState }) => {
     const [form, formAction, isPending] = useActionState<IQuestionCard, FormData>(editCardAction, initialState);
 
     const [removeQuestion, isQuestionRemoving] = useFetch(async () => {
-        await fetch(`${API_URL}/react/${id}`, {
-            method: "DELETE",
-        });
+        try {
+            const response = await fetch(`${API_URL}/react/${initialState.id}`, {
+                method: "DELETE",
+            });
 
-        toast.success("Question was successfully removed");
-        navigate("/");
+            if (!response.ok) {
+                throw new Error(response.statusText);
+            }
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Something went wrong");
+        } finally {
+            toast.success("Question was successfully removed");
+            navigate("/");
+        }
     });
 
     const removeQuestionHandler = () => {

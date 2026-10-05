@@ -1,5 +1,5 @@
 import cls from "./HomePage.module.css";
-import { useEffect, useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState, type ChangeEvent, type MouseEvent } from "react";
 import { QuestionCardList } from "../../components/QuestionCardList";
 import { Loader } from "../../components/Loader";
 import { useFetch } from "../../hooks/useFetch";
@@ -29,8 +29,12 @@ export const HomePage = () => {
 
     const activePageNumber = questions?.next ? questions.next - 1 : questions?.pages;
 
-    useEffect(() => {
+    const onMount = useEffectEvent(() => {
         getQuestions(`react${searchParams}`);
+    });
+
+    useEffect(() => {
+        onMount();
     }, [searchParams]);
 
     const filteredQuestions = useMemo((): IQuestionCard[] => {

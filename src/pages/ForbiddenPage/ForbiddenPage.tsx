@@ -12,7 +12,7 @@ export const ForbiddenPage = () => {
 
     useEffect(() => {
         isAuth && navigate(fromPage, { replace: true });
-    }, [isAuth]);
+    }, [isAuth, navigate, fromPage]);
 
     return <h2 className={cls.title}>Page is forbidden</h2>;
 };

@@ -1,7 +1,7 @@
 import { Button } from "../../components/Button";
 import cls from "./QuestionPage.module.css";
 import { Badge } from "../../components/Badge";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useEffectEvent, useId, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useFetch } from "../../hooks/useFetch";
 import { API_URL } from "../../constants/global.constants";
@@ -27,19 +27,26 @@ export const QuestionPage = () => {
         setCard(result);
     });
 
-    const [updateCard, isCardUpdating] = useFetch(async (completed) => {
+    const [updateCard, isCardUpdating] = useFetch(async (completed: boolean) => {
         const response = await fetch(`${API_URL}/react/${id}`, {
             method: "PATCH",
             body: JSON.stringify({
                 completed: completed,
             }),
         });
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
         const result = await response.json();
         setCard(result);
     });
 
-    useEffect(() => {
+    const onMount = useEffectEvent(() => {
         fetchCard();
+    });
+
+    useEffect(() => {
+        onMount();
     }, []);
 
     if (isCardFetching) return <Loader />;

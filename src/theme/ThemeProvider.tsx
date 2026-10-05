@@ -1,17 +1,12 @@
-import { createContext, useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { FC, ReactNode } from "react";
 import { THEME_STORAGE } from "../constants/global.constants";
-import { type IThemeContext } from "../types/global.types";
 import { THEME_ENUM } from "../types/global.enums";
+import { ThemeContext } from "./ThemeContext";
 
 interface IThemeProviderProps {
     children: ReactNode;
 }
-
-export const ThemeContext = createContext<IThemeContext>({
-    theme: THEME_ENUM.LIGHT,
-    setTheme: () => {},
-});
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
