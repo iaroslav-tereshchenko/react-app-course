@@ -1,4 +1,4 @@
-import { useActionState } from "react";
+import { useActionState, type FC } from "react";
 import cls from "./EditQuestionPage.module.css";
 import { Loader } from "../../components/Loader";
 import { QuestionForm } from "../../components/QuestionForm";
@@ -8,17 +8,22 @@ import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { formatDate } from "../../helpers/formatDate";
 import { useFetch } from "../../hooks/useFetch";
+import type { IQuestionCard } from "../../types/global.types";
 
-export const EditQuestion = ({ initialState = {} }) => {
+interface IEditQuestionProps {
+    initialState: IQuestionCard;
+}
+
+export const EditQuestion: FC<IEditQuestionProps> = ({ initialState }) => {
     const navigate = useNavigate();
     const { id } = useParams();
 
-    const editCardAction = async (_prevValue, formData) => {
+    const editCardAction = async (_prevValue: IQuestionCard, formData: FormData): Promise<IQuestionCard> => {
         try {
             await delay();
 
             const newQuestion = Object.fromEntries(formData);
-            const resources = formData.get("resources").trim();
+            const resources = String(formData.get("resources") ?? "").trim();
             const completed = newQuestion.completed === "on";
 
             const response = await fetch(`${API_URL}/react/${id}`, {
@@ -43,12 +48,12 @@ export const EditQuestion = ({ initialState = {} }) => {
 
             return data;
         } catch (err) {
-            toast.error(err.message);
-            return {};
+            toast.error(err instanceof Error ? err.message : "Something went wrong");
+            return _prevValue;
         }
     };
 
-    const [form, formAction, isPending] = useActionState(editCardAction, initialState);
+    const [form, formAction, isPending] = useActionState<IQuestionCard, FormData>(editCardAction, initialState);
 
     const [removeQuestion, isQuestionRemoving] = useFetch(async () => {
         await fetch(`${API_URL}/react/${id}`, {
@@ -77,7 +82,7 @@ export const EditQuestion = ({ initialState = {} }) => {
 
                 <QuestionForm
                     action={formAction}
-                    state={form}
+                    cardState={form}
                     isPending={isPending || isQuestionRemoving}
                     submitButtonTitle="edit question"
                 />

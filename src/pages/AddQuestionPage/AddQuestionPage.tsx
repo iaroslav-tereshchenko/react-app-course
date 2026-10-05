@@ -5,13 +5,17 @@ import { toast } from "react-toastify";
 import { delay } from "../../helpers/delay";
 import { API_URL } from "../../constants/global.constants";
 import { QuestionForm } from "../../components/QuestionForm";
+import type { IQuestionCardState } from "../../types/global.types";
 
-const createCardAction = async (_prevValue, formData) => {
+const createCardAction = async (
+    _prevValue: Partial<IQuestionCardState>,
+    formData: FormData,
+): Promise<Partial<IQuestionCardState>> => {
     try {
         await delay();
 
         const newQuestion = Object.fromEntries(formData);
-        const resources = formData.get("resources").trim();
+        const resources = String(formData.get("resources") ?? "").trim();
         const shouldClearForm = formData.get("shouldClearForm");
 
         const response = await fetch(`${API_URL}/react`, {
@@ -36,13 +40,15 @@ const createCardAction = async (_prevValue, formData) => {
 
         return shouldClearForm ? {} : data;
     } catch (err) {
-        toast.error(err.message);
-        return {};
+        toast.error(err instanceof Error ? err.message : "Something went wrong");
+        return _prevValue;
     }
 };
 
 export const AddQuestionPage = () => {
-    const [form, formAction, isPending] = useActionState(createCardAction, { shouldClearForm: true });
+    const [form, formAction, isPending] = useActionState<Partial<IQuestionCardState>, FormData>(createCardAction, {
+        shouldClearForm: true,
+    });
 
     return (
         <>
@@ -53,7 +59,7 @@ export const AddQuestionPage = () => {
             <div className={cls.formContainer}>
                 <QuestionForm
                     action={formAction}
-                    state={form}
+                    cardState={form}
                     isPending={isPending}
                     submitButtonTitle="add question"
                     showClearFormCheckbox={true}

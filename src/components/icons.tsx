@@ -1,6 +1,6 @@
-import type { FC, SVGProps } from "react";
+import type { SVGProps } from "react";
 
-export const SearchIcon = (props: FC<SVGProps<SVGSVGElement>>) => {
+export const SearchIcon = (props: SVGProps<SVGSVGElement>) => {
     return (
         <svg width="20" height="20" viewBox="0 0 20 20" {...props}>
             <path

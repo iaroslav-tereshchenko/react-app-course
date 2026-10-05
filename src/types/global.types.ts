@@ -25,3 +25,13 @@ export interface IQuestionCard {
 export interface IQuestionCardState extends IQuestionCard {
     shouldClearForm: boolean;
 }
+
+export interface IQuestionCardData {
+    first: number | null;
+    prev: number | null;
+    next: number | null;
+    last: number | null;
+    pages: number | null;
+    items: number | null;
+    data: IQuestionCard[];
+}

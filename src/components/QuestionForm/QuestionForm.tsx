@@ -4,11 +4,11 @@ import { Button } from "../Button";
 import cls from "./QuestionForm.module.css";
 
 interface IQuestionFromProps {
-    cardState: IQuestionCardState;
+    cardState: Partial<IQuestionCardState>;
     isPending: boolean;
     submitButtonTitle: string;
-    action: any;
-    showClearFormCheckbox: boolean;
+    action: (formData: FormData) => void;
+    showClearFormCheckbox?: boolean;
 }
 
 export const QuestionForm: FC<IQuestionFromProps> = ({
