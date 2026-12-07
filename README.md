@@ -1,16 +1,46 @@
-# React + Vite
+# React Cards
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A flashcards app for reviewing React concepts. Browse questions,
+check answers, track progress, add and edit your own cards. A learning
+project. (The question content is in Russian.)
 
-Currently, two official plugins are available:
+🔗 Live demo: https://react-cards-app-q2pt.onrender.com
+(free hosting: the first load may take up to a minute)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+## Features
+- Cards with difficulty level, completion status and a short answer
+- Search by question text
+- Sorting by level and by completion status
+- Server-side pagination with a selectable page size (10 to 100)
+- Light and dark theme switch
+- Separate page for each question
+- Add and edit cards (protected routes, available after login)
+- Loading, error and empty-result states
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
+React 19, TypeScript, Vite, React Router, json-server (REST API),
+react-toastify, CSS Modules. Tooling: ESLint, Prettier, Husky.
 
-## Expanding the Oxlint configuration
+## What I practiced
+- Functional components and hooks: useState, useEffect, useMemo, useRef,
+  useEffectEvent, a custom `useFetch` hook
+- Fetching data from a REST API with pagination and sorting through
+  query parameters
+- React Router: nested routes, dynamic params, protected routes with redirect
+- Code splitting with `React.lazy` and `Suspense` for the add and edit pages
+- Context API for authentication and theme; login state saved in localStorage
+- Typing components, props and API data with TypeScript
+- Reusable UI components styled with CSS Modules and CSS variables
+- Responsive layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Possible improvements
+- Move search to the server (right now it filters only the current page)
+- Real backend and authentication (login is simulated on the client)
+- Tests with React Testing Library
+
+![Home, dark theme](screenshots/home-dark.webp)
+![Home, light theme](screenshots/home-light.webp)
+![Question page](screenshots/question-page.webp)
+![Edit question](screenshots/edit-question.webp)
+![Mobile view](screenshots/mobile-view.webp)
